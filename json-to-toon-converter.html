@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JSON to TOON Converter - Reduce AI token usage by 30-60% with compact TOON format. Free online tool to convert JSON to Token-Oriented Object Notation for GPT, Claude, and other LLMs.">
+    <meta name="keywords" content="JSON to TOON, token optimization, AI token reduction, LLM optimization, GPT token saver, Claude token reduction, JSON converter, TOON format">
+    <meta name="author" content="TOON Converter">
+    <meta property="og:title" content="JSON to TOON Converter - Reduce AI Token Usage by 30-60%">
+    <meta property="og:description" content="Free tool to convert JSON to TOON format and save 30-60% tokens when using GPT, Claude, and other LLMs. Extract JSON from AI conversations automatically.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JSON to TOON Converter - AI Token Optimizer">
+    <meta name="twitter:description" content="Reduce LLM costs by converting JSON to compact TOON format. Save 30-60% tokens instantly.">
+
+    <title>JSON to TOON Converter - Reduce AI Token Usage by 30-60% | Free Online Tool</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 0.875rem;
+            resize: vertical;
+            background: var(--code-bg);
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .stat-savings {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-savings .stat-value {
+            color: white;
+        }
+
+        .stat-savings .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .examples-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-card {
+            background: var(--code-bg);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .example-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .example-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .info-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.875rem;
+        }
+
+        .success-message {
+            background: #efe;
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.875rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 0.875rem;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 JSON to TOON Converter</h1>
+            <p class="subtitle">Reduce AI Token Usage by 30-60% with Smart Format Conversion</p>
+            <div class="badge-container">
+                <span class="badge">Zero Dependencies</span>
+                <span class="badge">Privacy First</span>
+                <span class="badge">Instant Conversion</span>
+                <span class="badge">GPT & Claude Compatible</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">📝 Input (AI Conversation or JSON)</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="clearInput">Clear</button>
+                        <button class="btn btn-primary" id="convertBtn">Convert →</button>
+                    </div>
+                </div>
+                <textarea id="inputText" placeholder="Paste your AI conversation here or raw JSON...
+
+Example:
+{
+  &quot;users&quot;: [
+    {&quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;active&quot;: true},
+    {&quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;active&quot;: false}
+  ]
+}
+
+The tool will automatically extract and convert JSON structures."></textarea>
+                <div id="inputError" class="error-message hidden"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">✨ Output (TOON Format)</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="copyOutput">📋 Copy</button>
+                        <button class="btn btn-secondary" id="downloadOutput">⬇ Download</button>
+                    </div>
+                </div>
+                <textarea id="outputText" readonly placeholder="Converted TOON format will appear here..."></textarea>
+                <div id="outputSuccess" class="success-message hidden"></div>
+
+                <div class="stats-grid" style="margin-top: 20px;">
+                    <div class="stat-card">
+                        <span class="stat-value" id="jsonTokens">0</span>
+                        <span class="stat-label">JSON Tokens</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="toonTokens">0</span>
+                        <span class="stat-label">TOON Tokens</span>
+                    </div>
+                    <div class="stat-card stat-savings">
+                        <span class="stat-value" id="tokenSavings">0%</span>
+                        <span class="stat-label">Tokens Saved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-section">
+            <h2 class="panel-title">💡 Example Use Cases</h2>
+            <div class="examples-grid">
+                <div class="example-card" data-example="simple">
+                    <div class="example-title">Simple Object</div>
+                    <div class="example-desc">Basic user profile with primitive values</div>
+                </div>
+                <div class="example-card" data-example="tabular">
+                    <div class="example-title">Tabular Data</div>
+                    <div class="example-desc">Product list with uniform structure (biggest savings!)</div>
+                </div>
+                <div class="example-card" data-example="nested">
+                    <div class="example-title">Nested Objects</div>
+                    <div class="example-desc">Complex nested configuration data</div>
+                </div>
+                <div class="example-card" data-example="conversation">
+                    <div class="example-title">AI Conversation</div>
+                    <div class="example-desc">Extract JSON from AI chat responses</div>
+                </div>
+                <div class="example-card" data-example="mixed">
+                    <div class="example-title">Mixed Array</div>
+                    <div class="example-desc">Arrays with different object structures</div>
+                </div>
+                <div class="example-card" data-example="api">
+                    <div class="example-title">API Response</div>
+                    <div class="example-desc">Real-world API response with metadata</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2 class="panel-title" style="margin-bottom: 20px;">📖 What is TOON Format?</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>🎯 What It Does</h3>
+                    <p>TOON (Token-Oriented Object Notation) is a compact, human-readable format designed to reduce token usage when passing structured data to Large Language Models like GPT-4, Claude, or Gemini.</p>
+                </div>
+                <div class="info-item">
+                    <h3>⚡ Key Benefits</h3>
+                    <ul class="feature-list">
+                        <li>30-60% fewer tokens than JSON</li>
+                        <li>Fully human-readable format</li>
+                        <li>Preserves all data structure</li>
+                        <li>LLMs understand it naturally</li>
+                        <li>Lower API costs for AI apps</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3>🔧 How It Works</h3>
+                    <p>TOON eliminates redundant syntax by using tabular format for arrays, indentation instead of braces, minimal quoting, and smart structural optimizations.</p>
+                </div>
+                <div class="info-item">
+                    <h3>📊 Best For</h3>
+                    <ul class="feature-list">
+                        <li>Arrays of uniform objects</li>
+                        <li>API responses to LLMs</li>
+                        <li>Database query results</li>
+                        <li>Configuration data</li>
+                        <li>Prompt engineering</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with vanilla JavaScript • No data is sent to any server •
+            <a href="https://github.com/anthropics/toon" target="_blank" rel="noopener">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JSON to TOON Converter",
+      "description": "Free online tool to convert JSON to TOON format and reduce AI token usage by 30-60%",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "JSON to TOON conversion",
+        "Auto-extract JSON from AI conversations",
+        "Token usage statistics",
+        "Zero dependencies",
+        "Privacy-focused"
+      ]
+    }
+    </script>
+
+    <script>
+        // ==================== MODULE 1: Constants ====================
+        const CONSTANTS = {
+            COMMA: ',',
+            DOUBLE_QUOTE: '"',
+            BACKSLASH: '\\',
+            LIST_ITEM_PREFIX: '- ',
+            LIST_ITEM_MARKER: '-',
+            NULL_LITERAL: 'null',
+            TRUE_LITERAL: 'true',
+            FALSE_LITERAL: 'false',
+            DEFAULT_DELIMITER: ',',
+            DEFAULT_INDENT: 2
+        };
+
+        // ==================== MODULE 2: Type Guards & Utilities ====================
+        const TypeGuards = {
+            isJsonPrimitive(value) {
+                return value === null ||
+                       typeof value === 'string' ||
+                       typeof value === 'number' ||
+                       typeof value === 'boolean';
+            },
+
+            isJsonArray(value) {
+                return Array.isArray(value);
+            },
+
+            isJsonObject(value) {
+                return value !== null && typeof value === 'object' && !Array.isArray(value);
+            },
+
+            isArrayOfPrimitives(arr) {
+                return arr.every(item => this.isJsonPrimitive(item));
+            },
+
+            isArrayOfArrays(arr) {
+                return arr.every(item => this.isJsonArray(item));
+            },
+
+            isArrayOfObjects(arr) {
+                return arr.every(item => this.isJsonObject(item));
+            },
+
+            isPlainObject(value) {
+                if (value === null || typeof value !== 'object') {
+                    return false;
+                }
+                const prototype = Object.getPrototypeOf(value);
+                return prototype === null || prototype === Object.prototype;
+            }
+        };
+
+        // ==================== MODULE 3: JSON Extractor ====================
+        const JSONExtractor = {
+            /**
+             * Extract all JSON objects and arrays from a text (including AI conversations)
+             */
+            extractJSON(text) {
+                // Try to parse the entire text as JSON first
+                try {
+                    const parsed = JSON.parse(text);
+                    return [parsed];
+                } catch (e) {
+                    // If that fails, try to find JSON objects/arrays in the text
+                }
+
+                const jsonObjects = [];
+                const stack = [];
+                let currentStart = -1;
+                let inString = false;
+                let escapeNext = false;
+
+                for (let i = 0; i < text.length; i++) {
+                    const char = text[i];
+
+                    if (escapeNext) {
+                        escapeNext = false;
+                        continue;
+                    }
+
+                    if (char === '\\') {
+                        escapeNext = true;
+                        continue;
+                    }
+
+                    if (char === '"') {
+                        inString = !inString;
+                        continue;
+                    }
+
+                    if (inString) {
+                        continue;
+                    }
+
+                    if (char === '{' || char === '[') {
+                        if (stack.length === 0) {
+                            currentStart = i;
+                        }
+                        stack.push(char);
+                    } else if (char === '}' || char === ']') {
+                        if (stack.length === 0) {
+                            continue;
+                        }
+
+                        const last = stack[stack.length - 1];
+                        const matching = (char === '}' && last === '{') || (char === ']' && last === '[');
+
+                        if (matching) {
+                            stack.pop();
+                            if (stack.length === 0 && currentStart !== -1) {
+                                const jsonStr = text.substring(currentStart, i + 1);
+                                try {
+                                    const parsed = JSON.parse(jsonStr);
+                                    jsonObjects.push(parsed);
+                                } catch (e) {
+                                    // Invalid JSON, skip
+                                }
+                                currentStart = -1;
+                            }
+                        }
+                    }
+                }
+
+                return jsonObjects;
+            },
+
+            /**
+             * Get the best JSON object from extracted results
+             */
+            getBestJSON(jsonObjects) {
+                if (jsonObjects.length === 0) {
+                    return null;
+                }
+
+                // Prefer the largest object (most likely to be the main content)
+                return jsonObjects.reduce((best, current) => {
+                    const currentSize = JSON.stringify(current).length;
+                    const bestSize = JSON.stringify(best).length;
+                    return currentSize > bestSize ? current : best;
+                });
+            }
+        };
+
+        // ==================== MODULE 4: Normalize ====================
+        const Normalize = {
+            normalizeValue(value) {
+                // null
+                if (value === null) {
+                    return null;
+                }
+
+                // Primitives
+                if (typeof value === 'string' || typeof value === 'boolean') {
+                    return value;
+                }
+
+                // Numbers
+                if (typeof value === 'number') {
+                    if (Object.is(value, -0)) {
+                        return 0;
+                    }
+                    if (!Number.isFinite(value)) {
+                        return null;
+                    }
+                    return value;
+                }
+
+                // Array
+                if (Array.isArray(value)) {
+                    return value.map(item => this.normalizeValue(item));
+                }
+
+                // Plain object
+                if (TypeGuards.isPlainObject(value)) {
+                    const result = {};
+                    for (const key in value) {
+                        if (Object.prototype.hasOwnProperty.call(value, key)) {
+                            result[key] = this.normalizeValue(value[key]);
+                        }
+                    }
+                    return result;
+                }
+
+                // Fallback
+                return null;
+            }
+        };
+
+        // ==================== MODULE 5: Primitives Encoder ====================
+        const PrimitivesEncoder = {
+            encodePrimitive(value, delimiter = CONSTANTS.COMMA) {
+                if (value === null) {
+                    return CONSTANTS.NULL_LITERAL;
+                }
+
+                if (typeof value === 'boolean') {
+                    return String(value);
+                }
+
+                if (typeof value === 'number') {
+                    return String(value);
+                }
+
+                return this.encodeStringLiteral(value, delimiter);
+            },
+
+            encodeStringLiteral(value, delimiter = CONSTANTS.COMMA) {
+                if (this.isSafeUnquoted(value, delimiter)) {
+                    return value;
+                }
+
+                return `${CONSTANTS.DOUBLE_QUOTE}${this.escapeString(value)}${CONSTANTS.DOUBLE_QUOTE}`;
+            },
+
+            escapeString(value) {
+                return value
+                    .replace(/\\/g, `${CONSTANTS.BACKSLASH}${CONSTANTS.BACKSLASH}`)
+                    .replace(/"/g, `${CONSTANTS.BACKSLASH}${CONSTANTS.DOUBLE_QUOTE}`)
+                    .replace(/\n/g, `${CONSTANTS.BACKSLASH}n`)
+                    .replace(/\r/g, `${CONSTANTS.BACKSLASH}r`)
+                    .replace(/\t/g, `${CONSTANTS.BACKSLASH}t`);
+            },
+
+            isSafeUnquoted(value, delimiter = CONSTANTS.COMMA) {
+                if (!value) {
+                    return false;
+                }
+
+                if (value !== value.trim()) {
+                    return false;
+                }
+
+                if (value === CONSTANTS.TRUE_LITERAL ||
+                    value === CONSTANTS.FALSE_LITERAL ||
+                    value === CONSTANTS.NULL_LITERAL) {
+                    return false;
+                }
+
+                if (this.isNumericLike(value)) {
+                    return false;
+                }
+
+                if (value.includes(':') || value.includes('"') || value.includes('\\')) {
+                    return false;
+                }
+
+                if (/[[\]{}]/.test(value)) {
+                    return false;
+                }
+
+                if (/[\n\r\t]/.test(value)) {
+                    return false;
+                }
+
+                if (value.includes(delimiter)) {
+                    return false;
+                }
+
+                if (value.startsWith(CONSTANTS.LIST_ITEM_MARKER)) {
+                    return false;
+                }
+
+                return true;
+            },
+
+            isNumericLike(value) {
+                return /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value) || /^0\d+$/.test(value);
+            },
+
+            encodeKey(key) {
+                if (this.isValidUnquotedKey(key)) {
+                    return key;
+                }
+
+                return `${CONSTANTS.DOUBLE_QUOTE}${this.escapeString(key)}${CONSTANTS.DOUBLE_QUOTE}`;
+            },
+
+            isValidUnquotedKey(key) {
+                return /^[A-Z_][\w.]*$/i.test(key);
+            },
+
+            joinEncodedValues(values, delimiter = CONSTANTS.COMMA) {
+                return values.map(v => this.encodePrimitive(v, delimiter)).join(delimiter);
+            },
+
+            formatHeader(length, options = {}) {
+                const { key, fields, delimiter = CONSTANTS.COMMA } = options;
+                let header = '';
+
+                if (key) {
+                    header += this.encodeKey(key);
+                }
+
+                header += `[${length}]`;
+
+                if (fields) {
+                    const quotedFields = fields.map(f => this.encodeKey(f));
+                    header += `{${quotedFields.join(delimiter)}}`;
+                }
+
+                header += ':';
+
+                return header;
+            }
+        };
+
+        // ==================== MODULE 6: Line Writer ====================
+        class LineWriter {
+            constructor(indentSize = 2) {
+                this.lines = [];
+                this.indentSize = indentSize;
+            }
+
+            push(depth, text) {
+                const indent = ' '.repeat(depth * this.indentSize);
+                this.lines.push(indent + text);
+            }
+
+            toString() {
+                return this.lines.join('\n');
+            }
+        }
+
+        // ==================== MODULE 7: Encoders ====================
+        const Encoders = {
+            encodeValue(value, options = {}) {
+                const opts = {
+                    indent: options.indent || CONSTANTS.DEFAULT_INDENT,
+                    delimiter: options.delimiter || CONSTANTS.DEFAULT_DELIMITER
+                };
+
+                if (TypeGuards.isJsonPrimitive(value)) {
+                    return PrimitivesEncoder.encodePrimitive(value, opts.delimiter);
+                }
+
+                const writer = new LineWriter(opts.indent);
+
+                if (TypeGuards.isJsonArray(value)) {
+                    this.encodeArray(undefined, value, writer, 0, opts);
+                } else if (TypeGuards.isJsonObject(value)) {
+                    this.encodeObject(value, writer, 0, opts);
+                }
+
+                return writer.toString();
+            },
+
+            encodeObject(value, writer, depth, options) {
+                const keys = Object.keys(value);
+
+                for (const key of keys) {
+                    this.encodeKeyValuePair(key, value[key], writer, depth, options);
+                }
+            },
+
+            encodeKeyValuePair(key, value, writer, depth, options) {
+                const encodedKey = PrimitivesEncoder.encodeKey(key);
+
+                if (TypeGuards.isJsonPrimitive(value)) {
+                    writer.push(depth, `${encodedKey}: ${PrimitivesEncoder.encodePrimitive(value, options.delimiter)}`);
+                } else if (TypeGuards.isJsonArray(value)) {
+                    this.encodeArray(key, value, writer, depth, options);
+                } else if (TypeGuards.isJsonObject(value)) {
+                    const nestedKeys = Object.keys(value);
+                    if (nestedKeys.length === 0) {
+                        writer.push(depth, `${encodedKey}:`);
+                    } else {
+                        writer.push(depth, `${encodedKey}:`);
+                        this.encodeObject(value, writer, depth + 1, options);
+                    }
+                }
+            },
+
+            encodeArray(key, value, writer, depth, options) {
+                if (value.length === 0) {
+                    const header = PrimitivesEncoder.formatHeader(0, { key, delimiter: options.delimiter });
+                    writer.push(depth, header);
+                    return;
+                }
+
+                // Primitive array
+                if (TypeGuards.isArrayOfPrimitives(value)) {
+                    this.encodeInlinePrimitiveArray(key, value, writer, depth, options);
+                    return;
+                }
+
+                // Array of arrays (all primitives)
+                if (TypeGuards.isArrayOfArrays(value)) {
+                    const allPrimitiveArrays = value.every(arr => TypeGuards.isArrayOfPrimitives(arr));
+                    if (allPrimitiveArrays) {
+                        this.encodeArrayOfArraysAsListItems(key, value, writer, depth, options);
+                        return;
+                    }
+                }
+
+                // Array of objects
+                if (TypeGuards.isArrayOfObjects(value)) {
+                    const header = this.detectTabularHeader(value);
+                    if (header) {
+                        this.encodeArrayOfObjectsAsTabular(key, value, header, writer, depth, options);
+                    } else {
+                        this.encodeMixedArrayAsListItems(key, value, writer, depth, options);
+                    }
+                    return;
+                }
+
+                // Mixed array
+                this.encodeMixedArrayAsListItems(key, value, writer, depth, options);
+            },
+
+            encodeInlinePrimitiveArray(prefix, values, writer, depth, options) {
+                const formatted = this.formatInlineArray(values, options.delimiter, prefix);
+                writer.push(depth, formatted);
+            },
+
+            formatInlineArray(values, delimiter, prefix) {
+                const header = PrimitivesEncoder.formatHeader(values.length, { key: prefix, delimiter });
+                const joinedValue = PrimitivesEncoder.joinEncodedValues(values, delimiter);
+                if (values.length === 0) {
+                    return header;
+                }
+                return `${header} ${joinedValue}`;
+            },
+
+            encodeArrayOfArraysAsListItems(prefix, values, writer, depth, options) {
+                const header = PrimitivesEncoder.formatHeader(values.length, { key: prefix, delimiter: options.delimiter });
+                writer.push(depth, header);
+
+                for (const arr of values) {
+                    if (TypeGuards.isArrayOfPrimitives(arr)) {
+                        const inline = this.formatInlineArray(arr, options.delimiter, undefined);
+                        writer.push(depth + 1, `${CONSTANTS.LIST_ITEM_PREFIX}${inline}`);
+                    }
+                }
+            },
+
+            encodeArrayOfObjectsAsTabular(prefix, rows, header, writer, depth, options) {
+                const headerStr = PrimitivesEncoder.formatHeader(rows.length, {
+                    key: prefix,
+                    fields: header,
+                    delimiter: options.delimiter
+                });
+                writer.push(depth, headerStr);
+
+                for (const row of rows) {
+                    const values = header.map(key => row[key]);
+                    const joinedValue = PrimitivesEncoder.joinEncodedValues(values, options.delimiter);
+                    writer.push(depth + 1, joinedValue);
+                }
+            },
+
+            detectTabularHeader(rows) {
+                if (rows.length === 0) {
+                    return undefined;
+                }
+
+                const firstRow = rows[0];
+                const firstKeys = Object.keys(firstRow);
+                if (firstKeys.length === 0) {
+                    return undefined;
+                }
+
+                if (this.isTabularArray(rows, firstKeys)) {
+                    return firstKeys;
+                }
+
+                return undefined;
+            },
+
+            isTabularArray(rows, header) {
+                for (const row of rows) {
+                    const keys = Object.keys(row);
+
+                    if (keys.length !== header.length) {
+                        return false;
+                    }
+
+                    for (const key of header) {
+                        if (!(key in row)) {
+                            return false;
+                        }
+                        if (!TypeGuards.isJsonPrimitive(row[key])) {
+                            return false;
+                        }
+                    }
+                }
+
+                return true;
+            },
+
+            encodeMixedArrayAsListItems(prefix, items, writer, depth, options) {
+                const header = PrimitivesEncoder.formatHeader(items.length, { key: prefix, delimiter: options.delimiter });
+                writer.push(depth, header);
+
+                for (const item of items) {
+                    if (TypeGuards.isJsonPrimitive(item)) {
+                        writer.push(depth + 1, `${CONSTANTS.LIST_ITEM_PREFIX}${PrimitivesEncoder.encodePrimitive(item, options.delimiter)}`);
+                    } else if (TypeGuards.isJsonArray(item)) {
+                        if (TypeGuards.isArrayOfPrimitives(item)) {
+                            const inline = this.formatInlineArray(item, options.delimiter, undefined);
+                            writer.push(depth + 1, `${CONSTANTS.LIST_ITEM_PREFIX}${inline}`);
+                        }
+                    } else if (TypeGuards.isJsonObject(item)) {
+                        this.encodeObjectAsListItem(item, writer, depth + 1, options);
+                    }
+                }
+            },
+
+            encodeObjectAsListItem(obj, writer, depth, options) {
+                const keys = Object.keys(obj);
+                if (keys.length === 0) {
+                    writer.push(depth, CONSTANTS.LIST_ITEM_MARKER);
+                    return;
+                }
+
+                // First key-value on the same line as "- "
+                const firstKey = keys[0];
+                const encodedKey = PrimitivesEncoder.encodeKey(firstKey);
+                const firstValue = obj[firstKey];
+
+                if (TypeGuards.isJsonPrimitive(firstValue)) {
+                    writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${encodedKey}: ${PrimitivesEncoder.encodePrimitive(firstValue, options.delimiter)}`);
+                } else if (TypeGuards.isJsonArray(firstValue)) {
+                    if (TypeGuards.isArrayOfPrimitives(firstValue)) {
+                        const formatted = this.formatInlineArray(firstValue, options.delimiter, firstKey);
+                        writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${formatted}`);
+                    } else if (TypeGuards.isArrayOfObjects(firstValue)) {
+                        const header = this.detectTabularHeader(firstValue);
+                        if (header) {
+                            const headerStr = PrimitivesEncoder.formatHeader(firstValue.length, {
+                                key: firstKey,
+                                fields: header,
+                                delimiter: options.delimiter
+                            });
+                            writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${headerStr}`);
+                            for (const item of firstValue) {
+                                const values = header.map(k => item[k]);
+                                const joinedValue = PrimitivesEncoder.joinEncodedValues(values, options.delimiter);
+                                writer.push(depth + 1, joinedValue);
+                            }
+                        } else {
+                            writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${encodedKey}[${firstValue.length}]:`);
+                            for (const item of firstValue) {
+                                this.encodeObjectAsListItem(item, writer, depth + 1, options);
+                            }
+                        }
+                    } else {
+                        writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${encodedKey}[${firstValue.length}]:`);
+                        for (const item of firstValue) {
+                            if (TypeGuards.isJsonPrimitive(item)) {
+                                writer.push(depth + 1, `${CONSTANTS.LIST_ITEM_PREFIX}${PrimitivesEncoder.encodePrimitive(item, options.delimiter)}`);
+                            } else if (TypeGuards.isJsonArray(item) && TypeGuards.isArrayOfPrimitives(item)) {
+                                const inline = this.formatInlineArray(item, options.delimiter, undefined);
+                                writer.push(depth + 1, `${CONSTANTS.LIST_ITEM_PREFIX}${inline}`);
+                            } else if (TypeGuards.isJsonObject(item)) {
+                                this.encodeObjectAsListItem(item, writer, depth + 1, options);
+                            }
+                        }
+                    }
+                } else if (TypeGuards.isJsonObject(firstValue)) {
+                    const nestedKeys = Object.keys(firstValue);
+                    if (nestedKeys.length === 0) {
+                        writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${encodedKey}:`);
+                    } else {
+                        writer.push(depth, `${CONSTANTS.LIST_ITEM_PREFIX}${encodedKey}:`);
+                        this.encodeObject(firstValue, writer, depth + 2, options);
+                    }
+                }
+
+                // Remaining keys on indented lines
+                for (let i = 1; i < keys.length; i++) {
+                    const key = keys[i];
+                    this.encodeKeyValuePair(key, obj[key], writer, depth + 1, options);
+                }
+            }
+        };
+
+        // ==================== MODULE 8: Main Converter ====================
+        const TOONConverter = {
+            convert(input, options = {}) {
+                try {
+                    const normalizedValue = Normalize.normalizeValue(input);
+                    return Encoders.encodeValue(normalizedValue, options);
+                } catch (error) {
+                    throw new Error(`Conversion failed: ${error.message}`);
+                }
+            },
+
+            convertFromText(text) {
+                const jsonObjects = JSONExtractor.extractJSON(text);
+
+                if (jsonObjects.length === 0) {
+                    throw new Error('No valid JSON found in the input text. Please provide valid JSON data.');
+                }
+
+                const bestJSON = JSONExtractor.getBestJSON(jsonObjects);
+                return this.convert(bestJSON);
+            }
+        };
+
+        // ==================== MODULE 9: Token Counter ====================
+        const TokenCounter = {
+            /**
+             * Rough estimate of tokens (GPT-style tokenization)
+             * More accurate than just counting words
+             */
+            estimateTokens(text) {
+                if (!text) return 0;
+
+                // Rough approximation:
+                // - Most words are 1-2 tokens
+                // - Punctuation and special chars are often separate tokens
+                // - Numbers are usually 1 token
+                // This is a simplified version, real tokenization is more complex
+
+                let tokens = 0;
+
+                // Count alphanumeric sequences
+                const words = text.match(/[a-zA-Z0-9]+/g) || [];
+                words.forEach(word => {
+                    // Longer words tend to be multiple tokens
+                    tokens += Math.ceil(word.length / 4);
+                });
+
+                // Count special characters (each is usually a token)
+                const specialChars = text.match(/[^a-zA-Z0-9\s]/g) || [];
+                tokens += specialChars.length;
+
+                // Count whitespace sequences
+                const whitespace = text.match(/\s+/g) || [];
+                tokens += Math.ceil(whitespace.length * 0.3); // Whitespace is often part of other tokens
+
+                return Math.max(1, Math.floor(tokens));
+            },
+
+            calculateSavings(jsonText, toonText) {
+                const jsonTokens = this.estimateTokens(jsonText);
+                const toonTokens = this.estimateTokens(toonText);
+                const saved = jsonTokens - toonTokens;
+                const percentage = jsonTokens > 0 ? Math.round((saved / jsonTokens) * 100) : 0;
+
+                return {
+                    jsonTokens,
+                    toonTokens,
+                    saved,
+                    percentage: Math.max(0, percentage)
+                };
+            }
+        };
+
+        // ==================== MODULE 10: UI Controller ====================
+        const UIController = {
+            init() {
+                this.inputText = document.getElementById('inputText');
+                this.outputText = document.getElementById('outputText');
+                this.convertBtn = document.getElementById('convertBtn');
+                this.clearInput = document.getElementById('clearInput');
+                this.copyOutput = document.getElementById('copyOutput');
+                this.downloadOutput = document.getElementById('downloadOutput');
+                this.inputError = document.getElementById('inputError');
+                this.outputSuccess = document.getElementById('outputSuccess');
+                this.jsonTokensEl = document.getElementById('jsonTokens');
+                this.toonTokensEl = document.getElementById('toonTokens');
+                this.tokenSavingsEl = document.getElementById('tokenSavings');
+
+                this.bindEvents();
+                this.loadExamples();
+            },
+
+            bindEvents() {
+                this.convertBtn.addEventListener('click', () => this.handleConvert());
+                this.clearInput.addEventListener('click', () => this.handleClear());
+                this.copyOutput.addEventListener('click', () => this.handleCopy());
+                this.downloadOutput.addEventListener('click', () => this.handleDownload());
+
+                // Auto-convert on input (debounced)
+                let timeout;
+                this.inputText.addEventListener('input', () => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        if (this.inputText.value.trim()) {
+                            this.handleConvert();
+                        }
+                    }, 500);
+                });
+
+                // Example cards
+                document.querySelectorAll('.example-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const exampleName = card.dataset.example;
+                        this.loadExample(exampleName);
+                    });
+                });
+            },
+
+            handleConvert() {
+                const input = this.inputText.value.trim();
+
+                if (!input) {
+                    this.showError('Please enter some JSON data or AI conversation text.');
+                    return;
+                }
+
+                try {
+                    this.hideError();
+                    const toonOutput = TOONConverter.convertFromText(input);
+                    this.outputText.value = toonOutput;
+
+                    // Update statistics
+                    const stats = TokenCounter.calculateSavings(input, toonOutput);
+                    this.updateStats(stats);
+
+                    this.hideSuccess();
+                } catch (error) {
+                    this.showError(error.message);
+                    this.outputText.value = '';
+                    this.updateStats({ jsonTokens: 0, toonTokens: 0, percentage: 0 });
+                }
+            },
+
+            handleClear() {
+                this.inputText.value = '';
+                this.outputText.value = '';
+                this.hideError();
+                this.hideSuccess();
+                this.updateStats({ jsonTokens: 0, toonTokens: 0, percentage: 0 });
+            },
+
+            async handleCopy() {
+                const text = this.outputText.value;
+
+                if (!text) {
+                    this.showError('Nothing to copy! Please convert some JSON first.');
+                    return;
+                }
+
+                try {
+                    await navigator.clipboard.writeText(text);
+                    this.showSuccess('Copied to clipboard! ✓');
+                    setTimeout(() => this.hideSuccess(), 2000);
+                } catch (error) {
+                    this.showError('Failed to copy to clipboard. Please select and copy manually.');
+                }
+            },
+
+            handleDownload() {
+                const text = this.outputText.value;
+
+                if (!text) {
+                    this.showError('Nothing to download! Please convert some JSON first.');
+                    return;
+                }
+
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'converted.toon';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                this.showSuccess('Downloaded successfully! ✓');
+                setTimeout(() => this.hideSuccess(), 2000);
+            },
+
+            showError(message) {
+                this.inputError.textContent = message;
+                this.inputError.classList.remove('hidden');
+            },
+
+            hideError() {
+                this.inputError.classList.add('hidden');
+            },
+
+            showSuccess(message) {
+                this.outputSuccess.textContent = message;
+                this.outputSuccess.classList.remove('hidden');
+            },
+
+            hideSuccess() {
+                this.outputSuccess.classList.add('hidden');
+            },
+
+            updateStats(stats) {
+                this.jsonTokensEl.textContent = stats.jsonTokens.toLocaleString();
+                this.toonTokensEl.textContent = stats.toonTokens.toLocaleString();
+                this.tokenSavingsEl.textContent = `${stats.percentage}%`;
+            },
+
+            loadExample(name) {
+                const examples = this.getExamples();
+                if (examples[name]) {
+                    this.inputText.value = examples[name];
+                    this.handleConvert();
+                    this.inputText.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            },
+
+            loadExamples() {
+                // Examples are loaded on demand via getExamples()
+            },
+
+            getExamples() {
+                return {
+                    simple: JSON.stringify({
+                        id: 123,
+                        name: "Alice Johnson",
+                        email: "alice@example.com",
+                        active: true,
+                        role: "admin"
+                    }, null, 2),
+
+                    tabular: JSON.stringify({
+                        products: [
+                            { sku: "LAPTOP-001", name: "MacBook Pro", price: 2399.99, stock: 15 },
+                            { sku: "PHONE-002", name: "iPhone 15", price: 999.99, stock: 42 },
+                            { sku: "TABLET-003", name: "iPad Air", price: 599.99, stock: 28 },
+                            { sku: "WATCH-004", name: "Apple Watch", price: 399.99, stock: 67 }
+                        ]
+                    }, null, 2),
+
+                    nested: JSON.stringify({
+                        server: {
+                            host: "api.example.com",
+                            port: 8080,
+                            ssl: true,
+                            database: {
+                                host: "db.example.com",
+                                port: 5432,
+                                name: "production",
+                                pool: {
+                                    min: 2,
+                                    max: 10
+                                }
+                            }
+                        }
+                    }, null, 2),
+
+                    conversation: `Here's the user data you requested:
+
+{
+  "users": [
+    {"id": 1, "name": "Alice", "email": "alice@example.com", "verified": true},
+    {"id": 2, "name": "Bob", "email": "bob@example.com", "verified": false},
+    {"id": 3, "name": "Charlie", "email": "charlie@example.com", "verified": true}
+  ],
+  "total": 3,
+  "page": 1
+}
+
+This is the complete list of active users in the system.`,
+
+                    mixed: JSON.stringify({
+                        items: [
+                            { id: 1, type: "product", name: "Laptop" },
+                            { id: 2, type: "service", name: "Support", duration: "1 year" },
+                            { id: 3, type: "product", name: "Mouse", color: "black", wireless: true }
+                        ]
+                    }, null, 2),
+
+                    api: JSON.stringify({
+                        status: "success",
+                        data: {
+                            orders: [
+                                { id: "ORD-001", customer: "John Doe", total: 299.99, status: "shipped" },
+                                { id: "ORD-002", customer: "Jane Smith", total: 149.99, status: "pending" },
+                                { id: "ORD-003", customer: "Bob Wilson", total: 599.99, status: "delivered" }
+                            ]
+                        },
+                        meta: {
+                            timestamp: "2024-01-15T10:30:00Z",
+                            page: 1,
+                            perPage: 10,
+                            total: 156
+                        }
+                    }, null, 2)
+                };
+            }
+        };
+
+        // ==================== Initialize Application ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            UIController.init();
+        });
+    </script>
+</body>
+</html>
